@@ -1,4 +1,4 @@
-name: Combined Multi-Stage Deployment
+name: Combined Multi-Stage Deployment- stage
 
 on:
   workflow_dispatch:
@@ -589,29 +589,6 @@ jobs:
           path: deployment-artifacts/
           retention-days: 30
 
-  # ============= InvisiRisk Analytics Job =============
-  gather_analytics:
-    runs-on: ubuntu-latest
-    name: Gather Analytics
-    needs: [prepare-deployment]
-    steps:
-      - name: Gather Status for build-javascript
-        uses: invisirisk/pse-action@latest
-
-      - name: Gather Status for build-python
-        uses: invisirisk/pse-action@latest
-
-      - name: Gather Status for build-dotnet
-        uses: invisirisk/pse-action@latest
-
-      - name: Gather Status for build-go
-        uses: invisirisk/pse-action@latest
-
-      - name: Gather Status for build-java
-        uses: invisirisk/pse-action@latest
-
-      - name: Gather Status for build-php
-        uses: invisirisk/pse-action@latest
 
       - name: Gather Status for build-ruby
         uses: invisirisk/pse-action@latest
