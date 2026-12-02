@@ -105,12 +105,14 @@ on:
         default: true
         type: boolean
 
-env:
-  ENVIRONMENTS: ${{ github.event.inputs.environments }}
-
 permissions:
   contents: read
   actions: write
+  checks: write
+  id-token: write
+
+env:
+  ENVIRONMENTS: ${{ github.event.inputs.environments }}
 
 jobs:
   # Stage 1: Build all technologies in parallel
@@ -124,11 +126,8 @@ jobs:
     
     steps:
       # ============= InvisiRisk Setup =============
-      - name: Setup InvisiRisk - Build Application Firewall
+      - name: Setup PSE
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_JAVASCRIPT }}
       # ============= InvisiRisk Setup End =============
 
       - name: Checkout code
@@ -201,11 +200,8 @@ jobs:
     
     steps:
       # ============= InvisiRisk Setup =============
-      - name: Setup InvisiRisk - Build Application Firewall
+      - name: Setup PSE
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_PYTHON }}
       # ============= InvisiRisk Setup End =============
 
       - name: Checkout code
@@ -250,11 +246,8 @@ jobs:
     
     steps:
       # ============= InvisiRisk Setup =============
-      - name: Setup InvisiRisk - Build Application Firewall
+      - name: Setup PSE
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_DOTNET }}
       # ============= InvisiRisk Setup End =============
 
       - name: Checkout code
@@ -292,11 +285,8 @@ jobs:
     
     steps:
       # ============= InvisiRisk Setup =============
-      - name: Setup InvisiRisk - Build Application Firewall
+      - name: Setup PSE
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_GO }}
       # ============= InvisiRisk Setup End =============
 
       - name: Checkout code
@@ -343,11 +333,8 @@ jobs:
     
     steps:
       # ============= InvisiRisk Setup =============
-      - name: Setup InvisiRisk - Build Application Firewall
+      - name: Setup PSE
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_JAVA }}
       # ============= InvisiRisk Setup End =============
 
       - name: Checkout code
@@ -386,11 +373,8 @@ jobs:
     
     steps:
       # ============= InvisiRisk Setup =============
-      - name: Setup InvisiRisk - Build Application Firewall
+      - name: Setup PSE
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_PHP }}
       # ============= InvisiRisk Setup End =============
 
       - name: Checkout code
@@ -434,11 +418,8 @@ jobs:
     
     steps:
       # ============= InvisiRisk Setup =============
-      - name: Setup InvisiRisk - Build Application Firewall
+      - name: Setup PSE
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_RUBY }}
       # ============= InvisiRisk Setup End =============
 
       - name: Checkout code
@@ -494,6 +475,11 @@ jobs:
       failed_builds: ${{ steps.build-summary.outputs.failed }}
 
     steps:
+      # ============= InvisiRisk Setup =============
+      - name: Setup PSE
+        uses: invisirisk/pse-action@latest
+      # ============= InvisiRisk Setup End =============
+
       - name: Checkout code
         uses: actions/checkout@v4
 
@@ -611,50 +597,22 @@ jobs:
     steps:
       - name: Gather Status for build-javascript
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_JAVASCRIPT }}
-          send_job_status: "true"
 
       - name: Gather Status for build-python
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_PYTHON }}
-          send_job_status: "true"
 
       - name: Gather Status for build-dotnet
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_DOTNET }}
-          send_job_status: "true"
 
       - name: Gather Status for build-go
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_GO }}
-          send_job_status: "true"
 
       - name: Gather Status for build-java
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_JAVA }}
-          send_job_status: "true"
 
       - name: Gather Status for build-php
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_PHP }}
-          send_job_status: "true"
 
       - name: Gather Status for build-ruby
         uses: invisirisk/pse-action@latest
-        with:
-          api_url: "https://app.stage.invisirisk.com"
-          app_token: ${{ secrets.IR_API_KEY_BUILD_RUBY }}
-          send_job_status: "true"
   # ============= InvisiRisk Analytics Job End =============
