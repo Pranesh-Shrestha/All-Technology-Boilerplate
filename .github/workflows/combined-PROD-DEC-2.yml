@@ -1,4 +1,4 @@
-name: "Combined Multi-Stage Deployment- pranesh-STAGE DEC 2"
+name: "Combined Multi-Stage Deployment- pranesh-PROD DEC 2"
 
 on:
   workflow_dispatch:
